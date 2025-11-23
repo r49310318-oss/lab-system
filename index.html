@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تسيير المخبر المدرسي</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar no-print">
+            <div class="brand">
+                <i class="fa-solid fa-flask-vial"></i>
+                <h1>المخبر المدرسي</h1>
+                <p>Brahim Machet</p>
+            </div>
+            <nav>
+                <button class="nav-btn active" onclick="app.navigate('dashboard')">
+                    <i class="fa-solid fa-home"></i> الرئيسية
+                </button>
+                <button class="nav-btn" onclick="app.navigate('practical-works')">
+                    <i class="fa-solid fa-book-open"></i> سجل الأعمال التطبيقية
+                </button>
+                <button class="nav-btn" onclick="app.navigate('daily-report')">
+                    <i class="fa-solid fa-calendar-day"></i> التقرير اليومي
+                </button>
+                <button class="nav-btn" onclick="app.navigate('inventory-register')">
+                    <i class="fa-solid fa-list-ol"></i> سجل جرد الأدوات
+                </button>
+                <button class="nav-btn" onclick="app.navigate('stock-card')">
+                    <i class="fa-solid fa-tags"></i> بطاقة تخزين المواد
+                </button>
+                <button class="nav-btn" onclick="app.navigate('monthly-report')">
+                    <i class="fa-solid fa-chart-pie"></i> التقرير الشهري
+                </button>
+                <button class="nav-btn" onclick="app.navigate('prep-request')">
+                    <i class="fa-solid fa-clipboard-list"></i> طلب تحضير
+                </button>
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 10px 0;">
+                <button class="nav-btn" onclick="app.navigate('archives')">
+                    <i class="fa-solid fa-box-archive"></i> الأرشيف
+                </button>
+                <button class="nav-btn" onclick="app.newData()" style="color: #ff6b6b;">
+                    <i class="fa-solid fa-rotate-right"></i> بيانات جديدة
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="action-btn" onclick="app.saveToArchive()" style="margin-bottom: 10px;">
+                    <i class="fa-solid fa-box-archive"></i> حفظ للأرشيف
+                </button>
+                <button class="action-btn" onclick="app.saveBackup()"
+                    style="background-color: #27ae60; margin-bottom: 10px;">
+                    <i class="fa-solid fa-download"></i> حفظ نسخة كاملة
+                </button>
+                <button class="action-btn" onclick="app.triggerLoadBackup()" style="background-color: #8e44ad;">
+                    <i class="fa-solid fa-upload"></i> استرجاع نسخة
+                </button>
+                <input type="file" id="backup-input" style="display: none;" accept=".json"
+                    onchange="app.loadBackup(event)">
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar no-print">
+                <h2 id="page-title">الرئيسية</h2>
+                <div class="actions">
+                    <button class="btn-primary" onclick="app.exportToDoc()" style="background-color: #2980b9;">
+                        <i class="fa-solid fa-file-word"></i> تحميل Word
+                    </button>
+                    <button class="btn-primary" onclick="window.print()">
+                        <i class="fa-solid fa-print"></i> طباعة / PDF
+                    </button>
+                    <button class="btn-secondary" onclick="app.saveCurrentForm()">
+                        <i class="fa-solid fa-save"></i> حفظ التعديلات
+                    </button>
+                </div>
+            </header>
+            <div id="content-area">
+                <!-- Dynamic Content Will Be Loaded Here -->
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
